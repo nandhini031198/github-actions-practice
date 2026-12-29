@@ -1,0 +1,34 @@
+import { test, expect } from "@playwright/test";
+import { BasePage } from "../pages/BasePage";
+import { LoginPage } from "../pages/leaftapsLogin";
+import dotenv from "dotenv";
+import credentials from "../test-data/loginValidation.json";
+
+const environmentName = process.env.environmentName;
+dotenv.config({ path: `test-data/${environmentName}.env` });
+console.log(process.env.LEAFTAPSUSERNAME as string);
+test.describe("Validating login with valid and invalid creds", () => {
+  test(`Login with valid Credentials`, async ({ page }) => {
+    const login = new LoginPage(page);
+    await login.navigateTo(process.env.BASEURL as string);
+    await login.logIn(
+      process.env.LEAFTAPSUSERNAME as string,
+      process.env.LEAFTAPSPASSWORD as string,
+    );
+    await expect(page).toHaveURL("https://leaftaps.com/opentaps/control/login");
+  });
+
+  for (const creds of credentials.negativeScenarios) {
+    test(`Login with ${creds.username}`, async ({ page }) => {
+      const login = new LoginPage(page);
+      await login.navigateTo(process.env.BASEURL as string);
+      await login.logIn(creds.username, creds.password);
+      const actualErrosMsg = await login.getErrorMesg();
+      //for my Reference
+      console.log(`Actual Error message: ${actualErrosMsg}`);
+      console.log(`Expected Error message: ${creds.expectedError}`);
+      //Validate
+      expect(actualErrosMsg).toBe(creds.expectedError);
+    });
+  }
+});

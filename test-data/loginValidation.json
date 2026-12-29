@@ -1,0 +1,19 @@
+{
+  "negativeScenarios": [
+    {
+      "username": "democsr2",
+      "password": "wrongpassword",
+      "expectedError": "following error occurred during login: Password incorrect."
+    },
+    {
+      "username": "wronguser",
+      "password": "crmsfa",
+      "expectedError": "following error occurred during login: User not found."
+    },
+    {
+      "username": "wronguser1",
+      "password": "wrongpassword",
+      "expectedError": "following error occurred during login: User not found."
+    }
+  ]
+}
