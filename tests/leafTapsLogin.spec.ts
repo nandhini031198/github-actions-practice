@@ -4,7 +4,7 @@ import { LoginPage } from "../pages/leaftapsLogin";
 import dotenv from "dotenv";
 import credentials from "../test-data/loginValidation.json";
 
-const environmentName = process.env.environmentName;
+const environmentName = process.env.environmentName || "qa";
 dotenv.config({ path: `test-data/${environmentName}.env` });
 console.log(process.env.LEAFTAPSUSERNAME as string);
 test.describe("Validating login with valid and invalid creds", () => {
@@ -15,7 +15,7 @@ test.describe("Validating login with valid and invalid creds", () => {
       process.env.LEAFTAPSUSERNAME as string,
       process.env.LEAFTAPSPASSWORD as string,
     );
-    await expect(page).toHaveURL("https://leaftaps.com/opentaps/control/login");
+    await expect(page.getByRole("link", { name: "CRM/SFA" })).toBeVisible();
   });
 
   for (const creds of credentials.negativeScenarios) {

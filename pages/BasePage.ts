@@ -1,4 +1,3 @@
-
 import { Page, Locator, expect } from "@playwright/test";
 
 export class BasePage {
@@ -10,6 +9,11 @@ export class BasePage {
 
   // Navigate to URL
   async navigateTo(url: string) {
+    if (!url) {
+      throw new Error(
+        "BASEURL is undefined. Check your environment configuration.",
+      );
+    }
     await this.page.goto(url);
   }
 
@@ -42,13 +46,13 @@ export class BasePage {
   async click(locator: Locator) {
     await locator.click();
   }
-  
+
   //Get ButtonName
-  getButtonName(buttonName: string): Locator{
-    return this.page.getByRole("button",{name:buttonName})
+  getButtonName(buttonName: string): Locator {
+    return this.page.getByRole("button", { name: buttonName });
   }
 
-  async getText(locator: Locator): Promise<string>{
+  async getText(locator: Locator): Promise<string> {
     await this.toBeVisible(locator);
     return (await locator.innerText()).trim();
   }
