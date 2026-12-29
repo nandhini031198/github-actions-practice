@@ -5,7 +5,11 @@ import dotenv from "dotenv";
 import credentials from "../test-data/loginValidation.json";
 
 const environmentName = process.env.environmentName || "qa";
-dotenv.config({ path: `test-data/${environmentName}.env` });
+if (!process.env.CI) {
+  dotenv.config({
+    path: `test-data/${environmentName}.env`,
+  });
+}
 console.log(process.env.LEAFTAPSUSERNAME as string);
 test.describe("Validating login with valid and invalid creds", () => {
   test(`Login with valid Credentials`, async ({ page }) => {
