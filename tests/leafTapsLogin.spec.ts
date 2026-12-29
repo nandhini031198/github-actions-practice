@@ -4,6 +4,7 @@ import { LoginPage } from "../pages/leaftapsLogin";
 import dotenv from "dotenv";
 import credentials from "../test-data/loginValidation.json";
 
+//In CI it will pick the env variables from github secrets and in local it will pick from .env file
 const environmentName = process.env.environmentName || "qa";
 if (!process.env.CI) {
   dotenv.config({
