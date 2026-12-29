@@ -32,7 +32,7 @@ test.describe("Validating login with valid and invalid creds", () => {
       //for my Reference
       console.log(`Actual Error message: ${actualErrosMsg}`);
       console.log(`Expected Error message: ${creds.expectedError}`);
-      //Validate
+      //Verifying the actual error message with expected error message
       expect(actualErrosMsg).toBe(creds.expectedError);
     });
   }
