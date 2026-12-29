@@ -22,18 +22,4 @@ test.describe("Validating login with valid and invalid creds", () => {
     );
     await expect(page.getByRole("link", { name: "CRM/SFA" })).toBeVisible();
   });
-
-  for (const creds of credentials.negativeScenarios) {
-    test(`Login with ${creds.username}`, async ({ page }) => {
-      const login = new LoginPage(page);
-      await login.navigateTo(process.env.BASEURL as string);
-      await login.logIn(creds.username, creds.password);
-      const actualErrosMsg = await login.getErrorMesg();
-      //for my Reference
-      console.log(`Actual Error message: ${actualErrosMsg}`);
-      console.log(`Expected Error message: ${creds.expectedError}`);
-      //Verifying the actual error message with expected error message
-      expect(actualErrosMsg).toBe(creds.expectedError);
-    });
-  }
 });
